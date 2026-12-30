@@ -15,6 +15,10 @@ canvas{display:block;width:100vw;height:100vh;background:linear-gradient(#141d29
 #cross{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:19px;color:#d4b38a}
 #hint{position:absolute;bottom:15px;left:28px;color:#aebbb9;font-size:12px}
 #overlay{display:grid;place-items:center;background:#10182086;backdrop-filter:blur(3px)}
+#overlay .panel{max-height:94vh;overflow:auto}
+.traceControls{margin:0 0 14px}
+.traceControls button{padding:7px 9px;font:11px ui-monospace,monospace}
+.traceControls button:disabled{opacity:.5;cursor:not-allowed}
 .panel{width:min(440px,92vw);padding:36px;background:#20282beF;border:1px solid #52605e;border-top:3px solid #bd7740;box-shadow:0 20px 70px #09142188}
 h1{font-size:58px;letter-spacing:-.065em;margin:8px 0;font-weight:750}
 p{line-height:1.6;color:#bac5bf}
@@ -24,6 +28,10 @@ button:hover{background:#efbd85}
 .modeLabel{display:block;color:#a9b6b2;font:12px ui-monospace,monospace;margin:20px 0 6px}
 #mode{display:block;width:100%;padding:10px;margin-bottom:16px;background:#172125;color:#d9dfd6;border:1px solid #52605e;font:15px system-ui}
 .sensitivityControl{margin:0 0 16px;color:#b8c3bf;font:12px ui-monospace,monospace}
+.turnControls{margin:0 0 14px;color:#b8c3bf;font:12px ui-monospace,monospace}
+.turnControls button{padding:6px 8px;background:#364448;color:#d9dfd6;font:11px ui-monospace,monospace}
+.turnControls label{display:block;margin:10px 0 5px}
+#turnSpeed{width:78px;padding:5px;background:#172125;color:#d9dfd6;border:1px solid #52605e;font:12px ui-monospace,monospace}
 .videoSetting{display:flex;align-items:center;gap:8px;color:#b8c3bf;font:12px ui-monospace,monospace}
 .videoSetting input{accent-color:#8ad5cb}
 #fpsLimit{width:78px;padding:5px;background:#172125;color:#d9dfd6;border:1px solid #52605e;font:12px ui-monospace,monospace}

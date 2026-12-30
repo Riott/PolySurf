@@ -33,15 +33,35 @@
           <button id="sensitivityReset" type="button">Reset</button>
         </div>
       </div>
+      <div class="turnControls">
+        <span>Keyboard turn</span>
+        <div class="sensitivityInputs">
+          <button id="turnLeft" type="button">+left / Q</button>
+          <button id="turnRight" type="button">+right / E</button>
+          <button id="turnReset" type="button">Reset</button>
+        </div>
+        <label for="turnSpeed">Turn speed (degrees/s)</label>
+        <input id="turnSpeed" type="number" min="30" max="720" step="1" value="210">
+        <div id="turnHint" class="settingNote" aria-live="polite">Select a bind to change it.</div>
+      </div>
       <label class="videoSetting"><input id="vsyncToggle" type="checkbox" checked> VSync / display refresh</label>
       <div class="settingNote">Off submits independently of display refresh. Browser presentation remains display-synced.</div>
       <label class="videoSetting" for="fpsLimit">FPS limit
         <input id="fpsLimit" type="number" min="0" max="2000" step="1" value="400">
       </label>
       <div class="settingNote">Independent of VSync. 30–2000 FPS, or 0 for no limit.</div>
+      <div class="traceControls">
+        <label class="videoSetting"><input id="traceToggle" type="checkbox"> Record debug trace</label>
+        <div class="settingNote">Local only. Records input, view and movement each tick. Stops at 64 MB.</div>
+        <div class="sensitivityInputs">
+          <button id="traceCurrent" type="button" disabled>Download current</button>
+          <button id="tracePrevious" type="button" disabled>Previous run</button>
+        </div>
+        <div id="traceStatus" class="settingNote" aria-live="polite">Recording off</div>
+      </div>
       <button id="play">Enter endless</button>
       <button id="fullscreenButton" type="button">Fullscreen</button>
-      <div class="keys">W A S D · Move &nbsp; / &nbsp; Mouse · Look<br>Space / Wheel · Jump &nbsp; / &nbsp; B · Auto bhop<br>P · PSX filter &nbsp; / &nbsp; M · Music<br>F · Fullscreen &nbsp; / &nbsp; R · Restart &nbsp; / &nbsp; Esc · Release</div>
+      <div class="keys">W A S D · Move &nbsp; / &nbsp; Mouse · Look<br>Q / E · Turn left / right<br>Space / Wheel · Jump &nbsp; / &nbsp; B · Auto bhop<br>P · PSX filter &nbsp; / &nbsp; M · Music<br>F · Fullscreen &nbsp; / &nbsp; R · Restart &nbsp; / &nbsp; Esc · Release</div>
     </div>
   </div>
   <section id="musicPanel" aria-label="Music player">
