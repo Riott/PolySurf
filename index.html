@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="polysurf-build" content="2be7c5dc0904e3ec">
+  <meta name="polysurf-build" content="10ead46f8c38d26e">
   <title>Polysurf / Flood District</title>
-  <link rel="stylesheet" href="style.css?v=2be7c5dc0904e3ec">
+  <link rel="stylesheet" href="style.css?v=10ead46f8c38d26e">
 </head>
 <body>
   <canvas id="view"></canvas>
   <div id="hud">
-    <div class="brand">POLYSURF <span>/ ENDLESS</span> <small id="buildHash">BUILD / 2be7c5dc0904e3ec</small></div>
+    <div class="brand">POLYSURF <span>/ ENDLESS</span> <small id="buildHash">BUILD / 10ead46f8c38d26e</small></div>
     <div id="stats"></div><div id="status"></div><div id="cross">+</div>
     <button id="filterButton" type="button"><span id="filter">PSX / OFF</span></button>
     <button id="bhopButton" type="button" aria-pressed="true">BHOP / ON</button>
@@ -27,6 +27,7 @@
         <option value="district">Flood District</option>
         <option value="descent">Abyss Spiral</option>
       </select>
+      <div id="courseBest" class="settingNote" aria-live="polite">Personal best / —</div>
       <div class="sensitivityControl">
         <label for="sensitivitySlider">Mouse sensitivity</label>
         <div class="sensitivityInputs">
@@ -88,8 +89,9 @@
   <div id="finishOverlay" hidden>
     <div class="panel">
       <div class="eyebrow">Municipal drainage system / 03</div>
-      <h2>District complete</h2>
+      <h2 id="finishTitle">Course complete</h2>
       <p id="finishTime"></p>
+      <p id="finishBest"></p>
       <button id="finishRestart" type="button">Run again</button>
       <button id="finishMenu" type="button">Course menu</button>
     </div>
@@ -103,6 +105,6 @@
       <span id="loadingPercent">0%</span>
     </div>
   </div>
-  <script src="loader.js?v=2be7c5dc0904e3ec"></script>
+  <script src="loader.js?v=10ead46f8c38d26e"></script>
 </body>
 </html>
