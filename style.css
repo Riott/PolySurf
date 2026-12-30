@@ -9,6 +9,12 @@ canvas{display:block;width:100vw;height:100vh;background:linear-gradient(#141d29
 #stats{position:absolute;left:28px;bottom:46px;font-size:32px;font-weight:750;font-variant-numeric:tabular-nums}
 #stats small{font-size:12px;font-weight:500;color:#adbab9}
 #status{position:absolute;right:28px;top:24px;font-variant-numeric:tabular-nums;color:#b8c3bf;font-size:12px;letter-spacing:.08em}
+#runClock{position:absolute;right:28px;top:48px;text-align:right;font:14px ui-monospace,monospace;font-variant-numeric:tabular-nums;color:#b8c3bf}
+#runClock .clockLabel{font-size:10px;letter-spacing:.16em;color:#d6a36c}
+#clockTime{font-size:28px;font-weight:700;color:#e2e8df}
+#clockDelta[data-pace="ahead"]{color:#80d9b6}
+#clockDelta[data-pace="behind"]{color:#ef987d}
+#clockBest{font-size:11px;opacity:.85}
 #filterButton,#bhopButton{position:absolute;right:28px;bottom:20px;pointer-events:auto;background:#20282bcb;border:1px solid #7b7768;color:#d5a16c;padding:7px 12px;font:11px ui-monospace,monospace;letter-spacing:.1em}
 #bhopButton{bottom:54px}
 #bhopButton[aria-pressed="true"]{color:#8ad5cb;border-color:#68a9a0}

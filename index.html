@@ -3,18 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="polysurf-build" content="465f6cb315bd1056">
+  <meta name="polysurf-build" content="4d9960d0af1da2ba">
   <title>Polysurf / Flood District</title>
-  <link rel="stylesheet" href="style.css?v=465f6cb315bd1056">
+  <link rel="stylesheet" href="style.css?v=4d9960d0af1da2ba">
 </head>
 <body>
   <canvas id="view"></canvas>
   <div id="hud">
-    <div class="brand">POLYSURF <span>/ ENDLESS</span> <small id="buildHash">BUILD / 465f6cb315bd1056</small></div>
-    <div id="stats"></div><div id="status"></div><div id="cross">+</div>
+    <div class="brand">POLYSURF <span>/ ENDLESS</span> <small id="buildHash">BUILD / 4d9960d0af1da2ba</small></div>
+    <div id="stats"></div><div id="status"></div><div id="runClock" aria-label="Run stopwatch">
+      <div class="clockLabel">RUN TIME</div><div id="clockTime">00:00.000</div>
+      <div id="clockDelta">Δ —</div><div id="clockBest">PB —</div>
+    </div><div id="cross">+</div>
     <button id="filterButton" type="button"><span id="filter">PSX / OFF</span></button>
     <button id="bhopButton" type="button" aria-pressed="true">BHOP / ON</button>
-    <div id="hint">W A S D move · Mouse look · Space / Wheel jump · B auto bhop · P filter · M music · F fullscreen · R restart · Esc release</div>
+    <div id="hint">W A S D move · Mouse look · Space / Wheel jump · B auto bhop · V noclip · P filter · M music · F fullscreen · R restart · Esc release</div>
   </div>
   <div id="overlay">
     <div class="panel">
@@ -106,6 +109,6 @@
       <span id="loadingPercent">0%</span>
     </div>
   </div>
-  <script src="loader.js?v=465f6cb315bd1056"></script>
+  <script src="loader.js?v=4d9960d0af1da2ba"></script>
 </body>
 </html>
