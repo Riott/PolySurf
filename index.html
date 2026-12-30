@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Polysurf / Flood District</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="view"></canvas>
+  <div id="hud">
+    <div class="brand">POLYSURF <span>/ ENDLESS</span></div>
+    <div id="stats"></div><div id="status"></div><div id="cross">+</div>
+    <button id="filterButton" type="button"><span id="filter">PSX / OFF</span></button>
+    <button id="bhopButton" type="button" aria-pressed="true">BHOP / ON</button>
+    <div id="hint">W A S D move · Mouse look · Space / Wheel jump · B auto bhop · P filter · M music · F fullscreen · R restart · Esc release</div>
+  </div>
+  <div id="overlay">
+    <div class="panel">
+      <div class="eyebrow">Municipal drainage system / 03</div>
+      <h1>Polysurf</h1>
+      <p>Surf an endless industrial city or tackle the curated Flood District.</p>
+      <label class="modeLabel" for="mode">Course mode</label>
+      <select id="mode">
+        <option value="endless" selected>Endless</option>
+        <option value="district">Flood District</option>
+      </select>
+      <div class="sensitivityControl">
+        <label for="sensitivitySlider">Mouse sensitivity</label>
+        <div class="sensitivityInputs">
+          <input id="sensitivitySlider" type="range" min=".1" max="15" step=".01">
+          <input id="sensitivityValue" type="number" min=".01" max="100" step=".01" aria-label="Source mouse sensitivity">
+          <button id="sensitivityReset" type="button">Reset</button>
+        </div>
+      </div>
+      <label class="videoSetting"><input id="vsyncToggle" type="checkbox"> VSync / display refresh</label>
+      <div class="settingNote">Off submits independently of display refresh. Browser presentation remains display-synced.</div>
+      <label class="videoSetting" for="fpsLimit">FPS limit
+        <input id="fpsLimit" type="number" min="0" max="2000" step="1" value="500">
+      </label>
+      <div class="settingNote">Independent of VSync. 30–2000 FPS, or 0 for no limit.</div>
+      <button id="play">Enter endless</button>
+      <button id="fullscreenButton" type="button">Fullscreen</button>
+      <div class="keys">W A S D · Move &nbsp; / &nbsp; Mouse · Look<br>Space / Wheel · Jump &nbsp; / &nbsp; B · Auto bhop<br>P · PSX filter &nbsp; / &nbsp; M · Music<br>F · Fullscreen &nbsp; / &nbsp; R · Restart &nbsp; / &nbsp; Esc · Release</div>
+    </div>
+  </div>
+  <section id="musicPanel" aria-label="Music player">
+    <div id="nowPlaying" aria-live="polite">Music ready</div>
+    <div class="musicControls">
+      <div class="transport">
+        <button id="musicShuffle" type="button" title="Shuffle" aria-label="Shuffle" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 6h3c5 0 7 12 12 12h3m-4-4 4 4-4 4M3 18h3c2 0 4-3 6-6m2-4c1-1 2-2 4-2h3m-4-4 4 4-4 4"/></svg></button>
+        <button id="musicPrevious" type="button" title="Previous track" aria-label="Previous track"><svg viewBox="0 0 24 24"><path d="M5 5v14"/><path class="fill" d="M19 5 7 12l12 7z"/></svg></button>
+        <button id="musicButton" type="button" title="Pause" aria-label="Pause"></button>
+        <button id="musicSkip" type="button" title="Next track" aria-label="Next track"><svg viewBox="0 0 24 24"><path d="M19 5v14"/><path class="fill" d="m5 5 12 7-12 7z"/></svg></button>
+        <button id="musicLoop" type="button" title="Repeat playlist" aria-label="Repeat playlist" aria-pressed="true"></button>
+      </div>
+      <div class="seekRow">
+        <span id="musicTime">0:00</span>
+        <input id="musicSeek" type="range" min="0" max="100" step=".1" value="0" aria-label="Track position">
+        <span id="musicDuration">0:00</span>
+      </div>
+      <label for="musicVolume">Volume <span id="volumeValue">30%</span></label>
+      <input id="musicVolume" type="range" min="0" max="100" value="30">
+    </div>
+  </section>
+  <div id="finishOverlay" hidden>
+    <div class="panel">
+      <div class="eyebrow">Municipal drainage system / 03</div>
+      <h2>District complete</h2>
+      <p id="finishTime"></p>
+      <button id="finishRestart" type="button">Run again</button>
+      <button id="finishMenu" type="button">Course menu</button>
+    </div>
+  </div>
+  <div id="loadingOverlay" role="status" aria-live="polite">
+    <div class="loadingPanel">
+      <div class="loadingSpinner" aria-hidden="true"></div>
+      <div class="eyebrow">Polysurf / System startup</div>
+      <div id="loadingStage">Preparing assets</div>
+      <progress id="loadingProgress" max="100" value="0"></progress>
+      <span id="loadingPercent">0%</span>
+    </div>
+  </div>
+  <script src="loader.js"></script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+*{box-sizing:border-box}
+body{margin:0;background:#202c32;color:#d9dfd6;font:15px system-ui,sans-serif;overflow:hidden}
+canvas{display:block;width:100vw;height:100vh;background:linear-gradient(#141d29 0%,#34454e 48%,#38474c 70%,#1d282c 100%)}
+#hud,#overlay,#finishOverlay{position:fixed;inset:0}
+#hud{pointer-events:none;text-shadow:0 2px 5px #0c141a}
+.brand{position:absolute;top:24px;left:28px;font-weight:800;letter-spacing:.16em;font-size:18px}
+.brand span,.eyebrow{color:#d6a36c;font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+#stats{position:absolute;left:28px;bottom:46px;font-size:32px;font-weight:750;font-variant-numeric:tabular-nums}
+#stats small{font-size:12px;font-weight:500;color:#adbab9}
+#status{position:absolute;right:28px;top:24px;font-variant-numeric:tabular-nums;color:#b8c3bf;font-size:12px;letter-spacing:.08em}
+#filterButton,#bhopButton{position:absolute;right:28px;bottom:20px;pointer-events:auto;background:#20282bcb;border:1px solid #7b7768;color:#d5a16c;padding:7px 12px;font:11px ui-monospace,monospace;letter-spacing:.1em}
+#bhopButton{bottom:54px}
+#bhopButton[aria-pressed="true"]{color:#8ad5cb;border-color:#68a9a0}
+#filterButton:hover,#bhopButton:hover{background:#374448}
+#cross{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:19px;color:#d4b38a}
+#hint{position:absolute;bottom:15px;left:28px;color:#aebbb9;font-size:12px}
+#overlay{display:grid;place-items:center;background:#10182086;backdrop-filter:blur(3px)}
+.panel{width:min(440px,92vw);padding:36px;background:#20282beF;border:1px solid #52605e;border-top:3px solid #bd7740;box-shadow:0 20px 70px #09142188}
+h1{font-size:58px;letter-spacing:-.065em;margin:8px 0;font-weight:750}
+p{line-height:1.6;color:#bac5bf}
+button{background:#d5a16c;border:0;padding:13px 22px;font:700 16px system-ui;color:#222927;cursor:pointer}
+button:hover{background:#efbd85}
+.keys{font:12px/1.8 ui-monospace,monospace;color:#a9b6b2;margin-top:20px}
+.modeLabel{display:block;color:#a9b6b2;font:12px ui-monospace,monospace;margin:20px 0 6px}
+#mode{display:block;width:100%;padding:10px;margin-bottom:16px;background:#172125;color:#d9dfd6;border:1px solid #52605e;font:15px system-ui}
+.sensitivityControl{margin:0 0 16px;color:#b8c3bf;font:12px ui-monospace,monospace}
+.videoSetting{display:flex;align-items:center;gap:8px;color:#b8c3bf;font:12px ui-monospace,monospace}
+.videoSetting input{accent-color:#8ad5cb}
+#fpsLimit{width:78px;padding:5px;background:#172125;color:#d9dfd6;border:1px solid #52605e;font:12px ui-monospace,monospace}
+.settingNote{color:#91a19e;font:11px/1.4 ui-monospace,monospace;margin:4px 0 14px}
+.sensitivityInputs{display:flex;align-items:center;gap:8px;margin-top:7px}
+#sensitivitySlider{min-width:0;flex:1;accent-color:#8ad5cb}
+#sensitivityValue{width:68px;padding:5px;background:#172125;color:#d9dfd6;border:1px solid #52605e;font:12px ui-monospace,monospace}
+#sensitivityReset{padding:6px 8px;background:#364448;color:#d9dfd6;font:11px ui-monospace,monospace}
+#overlay[hidden]{display:none}
+#finishOverlay{display:grid;place-items:center;background:#10182086;backdrop-filter:blur(3px)}
+#finishOverlay[hidden]{display:none}
+#finishOverlay h2{font-size:36px;letter-spacing:-.045em;margin:12px 0}
+#finishMenu{background:#364448;color:#d9dfd6;margin-top:8px}
+#fullscreenButton{background:#364448;color:#d9dfd6;margin:6px 0 0 5px;padding:13px 16px;font-size:14px}
+#fullscreenButton:hover{background:#47575a}
+#fullscreenButton:disabled{opacity:.55;cursor:not-allowed}
+#loadingOverlay{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:#10191ff2}
+#loadingOverlay[hidden]{display:none}
+.loadingPanel{width:min(340px,85vw);text-align:center;color:#d9dfd6}
+.loadingSpinner{width:42px;height:42px;margin:0 auto 24px;border:3px solid #405051;border-top-color:#d5a16c;border-radius:50%;animation:loadingSpin .8s linear infinite}
+@keyframes loadingSpin{to{transform:rotate(360deg)}}
+#loadingStage{margin:12px 0;font:15px ui-monospace,monospace}
+#loadingProgress{display:block;width:100%;height:6px;appearance:none;border:0;background:#405051}
+#loadingProgress::-webkit-progress-bar{background:#405051}
+#loadingProgress::-webkit-progress-value{background:#d5a16c}
+#loadingProgress::-moz-progress-bar{background:#d5a16c}
+#loadingPercent{display:block;text-align:right;margin-top:6px;font:11px ui-monospace,monospace;color:#b8c3bf}
+@media(prefers-reduced-motion:reduce){.loadingSpinner{animation-duration:2s}}
+#musicPanel{position:fixed;z-index:5;top:52px;left:28px;pointer-events:none;text-shadow:0 2px 5px #0c141a}
+#nowPlaying{position:static;max-width:min(340px,85vw);color:#b8c3bf;font:12px ui-monospace,monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.musicControls{pointer-events:auto;margin-top:10px;width:260px;padding:12px;background:#20282bef;border:1px solid #52605e;color:#b8c3bf;font:11px ui-monospace,monospace}
+#overlay[hidden] ~ #musicPanel .musicControls{display:none}
+#overlay:not([hidden]) ~ #musicPanel #nowPlaying{white-space:normal;overflow-wrap:anywhere}
+.transport{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 10px}
+.transport button{position:relative;display:grid;place-items:center;width:32px;height:32px;padding:6px;background:transparent;color:#aebbb9;border:0;border-radius:50%}
+.transport button:hover{background:#374448;color:#fff}
+.transport button[aria-pressed="true"]{color:#8ad5cb}
+.transport button[aria-pressed="true"]::after{content:"";position:absolute;bottom:0;width:3px;height:3px;border-radius:50%;background:currentColor}
+.transport svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.transport svg .fill{fill:currentColor;stroke:none}
+#musicButton{width:38px;height:38px;background:#d9dfd6;color:#20282b}
+#musicButton:hover{background:white;color:#20282b}
+.repeatOne{position:absolute;right:1px;top:0;font-size:9px}
+.seekRow{display:flex;align-items:center;gap:6px;margin-bottom:12px;font-variant-numeric:tabular-nums}
+#musicSeek{min-width:0;flex:1;accent-color:#8ad5cb;cursor:pointer}
+.musicControls label{display:flex;justify-content:space-between}
+#musicVolume{width:100%;margin:7px 0 0;accent-color:#8ad5cb;cursor:pointer}
+@media(max-width:1000px){
+  #overlay{padding:270px 12px 16px;overflow:auto;align-items:start}
+}
