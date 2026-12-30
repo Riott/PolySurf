@@ -5,7 +5,7 @@ canvas{display:block;width:100vw;height:100vh;background:linear-gradient(#141d29
 #hud{pointer-events:none;text-shadow:0 2px 5px #0c141a}
 .brand{position:absolute;top:24px;left:28px;font-weight:800;letter-spacing:.16em;font-size:18px}
 .brand span,.eyebrow{color:#d6a36c;font-size:11px;letter-spacing:.16em;text-transform:uppercase}
-#buildHash{position:absolute;top:49px;left:28px;color:#a9b9b8;font:11px ui-monospace,monospace;letter-spacing:.08em}
+.brand #buildHash{position:static;color:#a9b9b8;font:11px ui-monospace,monospace;letter-spacing:.08em;margin-left:8px;white-space:nowrap}
 #stats{position:absolute;left:28px;bottom:46px;font-size:32px;font-weight:750;font-variant-numeric:tabular-nums}
 #stats small{font-size:12px;font-weight:500;color:#adbab9}
 #status{position:absolute;right:28px;top:24px;font-variant-numeric:tabular-nums;color:#b8c3bf;font-size:12px;letter-spacing:.08em}
