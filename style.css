@@ -93,3 +93,5 @@ button:hover{background:#efbd85}
 @media(max-width:1000px){
   #overlay{padding:270px 12px 16px;overflow:auto;align-items:start}
 }
+#hud{z-index:2}
+#overlay,#finishOverlay{z-index:3}
