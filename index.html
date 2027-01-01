@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="polysurf-build" content="6459b04b125b4b52">
+  <meta name="polysurf-build" content="41c4e7cb1c3380b6">
   <title>Polysurf / Flood District</title>
-  <link rel="stylesheet" href="style.css?v=6459b04b125b4b52">
+  <link rel="stylesheet" href="style.css?v=41c4e7cb1c3380b6">
 </head>
 <body>
   <canvas id="view"></canvas>
   <div id="hud">
-    <div class="brand">POLYSURF <span>/ ENDLESS</span> <small id="buildHash">BUILD / 6459b04b125b4b52</small></div>
+    <div class="brand">POLYSURF <span>/ ENDLESS</span> <small id="buildHash">BUILD / 41c4e7cb1c3380b6</small></div>
     <div id="stats"></div>
     <div class="hudTelemetry">
     <div class="worldReadout"><div id="worldCoords">XYZ / 0 0 0</div><div id="status"></div></div><div id="runClock" aria-label="Run stopwatch">
@@ -34,6 +34,7 @@
         <option value="paradise">Paradise</option>
         <option value="slalom">Slalom</option>
         <option value="neonair">Neon Air</option>
+        <option value="test2">Test 2</option>
       </select>
       <div id="courseBest" class="settingNote" aria-live="polite">Personal best / —</div>
       <div class="sensitivityControl">
@@ -104,6 +105,15 @@
       <h2 id="finishTitle">Course complete</h2>
       <p id="finishTime"></p>
       <p id="finishBest"></p>
+      <section id="finishSplits" aria-label="Run splits">
+        <h3>Run splits</h3>
+        <div class="splitTableWrap">
+          <table>
+            <thead><tr><th scope="col">Split</th><th scope="col">Section time</th><th scope="col">Elapsed</th><th scope="col">PB delta</th></tr></thead>
+            <tbody id="finishSplitRows"></tbody>
+          </table>
+        </div>
+      </section>
       <button id="finishRestart" type="button">Run again</button>
       <button id="finishMenu" type="button">Course menu</button>
     </div>
@@ -117,6 +127,6 @@
       <span id="loadingPercent">0%</span>
     </div>
   </div>
-  <script src="loader.js?v=6459b04b125b4b52"></script>
+  <script src="loader.js?v=41c4e7cb1c3380b6"></script>
 </body>
 </html>

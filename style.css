@@ -58,6 +58,16 @@ button:hover{background:#efbd85}
 #finishOverlay{display:grid;place-items:center;background:#10182086;backdrop-filter:blur(3px)}
 #finishOverlay[hidden]{display:none}
 #finishOverlay h2{font-size:36px;letter-spacing:-.045em;margin:12px 0}
+#finishOverlay .panel{width:min(650px,94vw);max-height:94vh;overflow:auto}
+#finishSplits{margin:20px 0;color:#d9dfd6}
+#finishSplits h3{font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:#d6a36c}
+.splitTableWrap{overflow-x:auto}
+#finishSplits table{width:100%;border-collapse:collapse;font:12px ui-monospace,monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
+#finishSplits th,#finishSplits td{padding:8px 6px;text-align:right;border-bottom:1px solid #435053}
+#finishSplits th:first-child,#finishSplits td:first-child{text-align:left}
+#finishSplits th{color:#a9b6b2;font-weight:500}
+#finishSplits [data-pace="ahead"]{color:#71edab}
+#finishSplits [data-pace="behind"]{color:#ff716d}
 #finishMenu{background:#364448;color:#d9dfd6;margin-top:8px}
 #fullscreenButton{background:#364448;color:#d9dfd6;margin:6px 0 0 5px;padding:13px 16px;font-size:14px}
 #fullscreenButton:hover{background:#47575a}
