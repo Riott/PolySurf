@@ -17,6 +17,8 @@ canvas{display:block;width:100vw;height:100vh;background:linear-gradient(#141d29
 .runPrimary{display:grid;grid-template-columns:1fr 1fr;align-items:baseline;width:max-content}
 .timeReadout{text-align:right;padding-right:20px}
 .speedReadout{border-left:1px solid #adbab955;padding-left:20px;text-align:left}
+.syncReadout{position:absolute;top:calc(100% + 4px);left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:.1em;color:#d6a36c}
+#syncValue{color:#e2e8df;font-variant-numeric:tabular-nums}
 .runReadout .clockLabel{font-size:10px;letter-spacing:.16em;color:#d6a36c}
 .timeReadout{line-height:1.25}
 #runClock{text-align:right;font:14px ui-monospace,monospace;color:#b8c3bf;line-height:1.25}
