@@ -14,7 +14,9 @@
 <div class="zoom-controls" aria-label="Canvas zoom"><button id="zoomOut" aria-label="Zoom out">−</button><span id="zoomLevel" aria-live="polite">100%</span><button id="zoomIn" aria-label="Zoom in">＋</button></div>
 <button id="fit">Fit view</button></div></div>
 <div id="drawOptions" class="draw-options" hidden><label for="drawMode">Draw to</label><select id="drawMode"><option value="replace">Replace route</option><option value="extend">Extend route</option></select><span id="drawHelp">Draw separate strokes for ramps. Leave gaps for jumps.</span><span id="strokeCount">0 strokes</span><button id="undoStroke">Undo stroke</button><button id="makeRoute" class="primary" disabled>Make route</button><button id="stopDrawing">Cancel</button></div>
-<div class="view-options"><label><input id="showLaunch" type="checkbox" checked> Show launch tube</label><div id="orbitControls" hidden>
+<div class="view-options"><label><input id="showLaunch" type="checkbox" checked> Show launch tube</label>
+<label><input id="showPassages" type="checkbox" checked> Show internal passages</label>
+<label><input id="passageCutaway" type="checkbox" checked> Passage cutaway</label><div id="orbitControls" hidden>
 <div class="tabs" aria-label="3D interaction"><button class="active" data-3d-tool="orbit">Orbit</button><button data-3d-tool="move">Move section</button><button data-3d-tool="height">Change height</button></div>
 <button id="resetOrbit">Reset angle</button></div></div>
 <details id="launchSettings" class="launch-settings"><summary>Launch position</summary>

@@ -29,6 +29,7 @@ h1,h2,h3,p{margin:0}h2{font-size:20px;line-height:1.3}.sideheading{display:flex;
 #list{display:grid;gap:5px;max-height:240px;overflow:auto;padding:2px}
 .routeitem{display:flex;width:100%;text-align:left;gap:10px;align-items:center;background:transparent;white-space:normal;padding:8px 10px}
 .routeitem.active{border-color:var(--accent);background:var(--soft)}.num{color:var(--accent);font:12px ui-monospace,monospace}.routeitem span:last-child{flex:1}
+.interior-badge{margin-left:auto;color:#e7adff;border:1px solid #78598b;border-radius:4px;padding:0 5px}
 .editheading{border-top:1px solid var(--line);padding-top:16px;margin-top:18px}
 .field{display:grid;gap:5px;margin-bottom:12px}.field label{font-size:13px;color:var(--muted);font-weight:600}.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .shape-grid,#shapeChoices{display:grid;grid-template-columns:1fr 1fr;gap:6px}.shape-grid button,#shapeChoices button{white-space:normal;text-align:left;font-size:13px;padding:8px}.shape-grid button.active{background:var(--soft);border-color:var(--accent);color:var(--accent)}
