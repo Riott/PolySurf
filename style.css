@@ -24,6 +24,9 @@ canvas{display:block;width:100vw;height:100vh;background:linear-gradient(#141d29
 #bhopButton[aria-pressed="true"]{color:#8ad5cb;border-color:#68a9a0}
 #filterButton:hover,#bhopButton:hover{background:#374448}
 #cross{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:19px;color:#d4b38a}
+#splitNotice{position:fixed;top:calc(50% + 28px);left:50%;transform:translateX(-50%);pointer-events:none;text-align:center;white-space:nowrap;font:700 16px ui-monospace,monospace;letter-spacing:.04em;text-shadow:0 2px 5px #080f14;color:#d9dfd6}
+#splitNotice[data-pace="ahead"]{color:#71edab}
+#splitNotice[data-pace="behind"]{color:#ff716d}
 #hint{position:absolute;bottom:15px;left:28px;color:#aebbb9;font-size:12px}
 #overlay{display:grid;place-items:center;background:#10182086;backdrop-filter:blur(3px)}
 #overlay .panel{max-height:94vh;overflow:auto}
