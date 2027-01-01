@@ -5,7 +5,8 @@
 <header>
 <div class="brand"><span class="mark">P</span><div><strong>PolySurf</strong><small>Course Studio</small></div></div>
 <div class="project-name"><label for="title">Course name</label><input id="title" value="Untitled course"></div>
-<div class="actions"><span id="saveStatus" role="status">Saved locally</span><button id="undo" title="Undo (Ctrl+Z)">↶ Undo</button><button id="redo" title="Redo (Ctrl+Y)" aria-label="Redo">↷</button><button id="new">New</button><button id="open">Open</button><button id="save">Save file</button><button id="playtest" class="primary">Playtest in game</button><button id="approve" disabled>Confirm official</button><button id="exportOfficial" disabled>Export official</button><button class="primary" id="export">Export</button></div>
+<div class="level-library"><label for="levelLibrary">Game levels</label><select id="levelLibrary"><option value="">Open a level…</option></select></div>
+<div class="actions"><span id="saveStatus" role="status">Saved locally</span><button id="undo" title="Undo (Ctrl+Z)">↶ Undo</button><button id="redo" title="Redo (Ctrl+Y)" aria-label="Redo">↷</button><button id="new">New</button><button id="duplicate">Duplicate as new</button><button id="open">Open file</button><button id="save">Save file</button><button id="playtest" class="primary">Playtest in game</button><button id="approve">Publish to game</button><button id="exportOfficial" disabled>Export official</button><button class="primary" id="export">Export</button></div>
 <div id="courseLinkStatus" role="status" class="note"></div><input type="file" id="file" accept=".json,application/json" hidden></header>
 <main><section class="workspace" aria-label="Course workspace">
 <div class="toolbar"><div class="tabs" aria-label="Course view"><button class="active" data-view="plan">Top view</button><button data-view="preview">3D view</button></div>
@@ -34,7 +35,10 @@
 </section>
 <aside>
 <div class="sideheading"><div><small>COURSE OUTLINE</small><h2>Sections</h2></div><button class="primary" id="add" aria-expanded="false" aria-controls="addMenu">＋ Add</button></div>
-<div id="addMenu" class="add-menu" hidden><strong>Add a section</strong><p>Choose a shape to append to the route.</p><div id="shapeChoices"></div></div>
+<div id="addMenu" class="add-menu" hidden><strong>Add a section</strong><p>Choose a shape to append to the route.</p><div id="shapeChoices"></div>
+<div class="field"><label for="pieceLevel">Game level set pieces</label><select id="pieceLevel"></select></div>
+<div class="field"><label for="pieceSection">Section to reuse</label><select id="pieceSection"></select></div>
+<button id="appendPiece">Append set piece</button></div>
 <div id="list" aria-label="Route sections"></div>
 <div class="sideheading editheading"><div><small>SECTION SETTINGS</small><h2 id="selection">Section 01</h2></div></div>
 <div id="inspector"></div>
@@ -52,4 +56,4 @@
 <div class="field"><label for="jumpGrade">Runway descent (%)</label><input id="jumpGrade" type="number" min="5" max="45" value="18"></div></div>
 <label><input type="checkbox" id="jumpDive" checked> Add a steep speed-building approach before the jump</label>
 <p id="jumpEstimate"></p><div class="dialogactions"><button id="jumpCancel">Cancel</button><button class="primary" id="jumpApply">Build jump</button></div></dialog>
-<script src="../official-courses.js"></script><script src="../course-link.js"></script><script src="studio.js"></script></body></html>
+<script src="../official-courses.js"></script><script src="../built-in-courses.js"></script><script src="../course-link.js"></script><script src="studio.js"></script></body></html>
