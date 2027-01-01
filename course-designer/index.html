@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PolySurf Course Studio</title><link rel="stylesheet" href="studio.css"></head>
+<body>
+<header>
+<div class="brand"><span class="mark">P</span><div><strong>PolySurf</strong><small>Course Studio</small></div></div>
+<div class="project-name"><label for="title">Course name</label><input id="title" value="Untitled course"></div>
+<div class="actions"><span id="saveStatus" role="status">Saved locally</span><button id="undo" title="Undo (Ctrl+Z)">↶ Undo</button><button id="redo" title="Redo (Ctrl+Y)" aria-label="Redo">↷</button><button id="new">New</button><button id="open">Open</button><button id="save">Save file</button><button id="playtest" class="primary">Playtest in game</button><button id="approve" disabled>Confirm official</button><button id="exportOfficial" disabled>Export official</button><button class="primary" id="export">Export</button></div>
+<div id="courseLinkStatus" role="status" class="note"></div><input type="file" id="file" accept=".json,application/json" hidden></header>
+<main><section class="workspace" aria-label="Course workspace">
+<div class="toolbar"><div class="tabs" aria-label="Course view"><button class="active" data-view="plan">Top view</button><button data-view="preview">3D view</button></div>
+<div class="tools"><button id="pen">Draw points</button><button id="freehand">✎ Freehand</button>
+<div class="zoom-controls" aria-label="Canvas zoom"><button id="zoomOut" aria-label="Zoom out">−</button><span id="zoomLevel" aria-live="polite">100%</span><button id="zoomIn" aria-label="Zoom in">＋</button></div>
+<button id="fit">Fit view</button></div></div>
+<div id="drawOptions" class="draw-options" hidden><label for="drawMode">Draw to</label><select id="drawMode"><option value="replace">Replace route</option><option value="extend">Extend route</option></select><span id="drawHelp">Draw separate strokes for ramps. Leave gaps for jumps.</span><span id="strokeCount">0 strokes</span><button id="undoStroke">Undo stroke</button><button id="makeRoute" class="primary" disabled>Make route</button><button id="stopDrawing">Cancel</button></div>
+<div class="view-options"><label><input id="showLaunch" type="checkbox" checked> Show launch tube</label><div id="orbitControls" hidden>
+<div class="tabs" aria-label="3D interaction"><button class="active" data-3d-tool="orbit">Orbit</button><button data-3d-tool="move">Move section</button><button data-3d-tool="height">Change height</button></div>
+<button id="resetOrbit">Reset angle</button></div></div>
+<details id="launchSettings" class="launch-settings"><summary>Launch position</summary>
+<p>The launch tube stays fixed while you edit the route.</p>
+<div class="launch-fields">
+<label>Exit X <input id="launchX" type="number" step="100"></label>
+<label>Exit Z <input id="launchZ" type="number" step="100"></label>
+<label>Deck height <input id="launchHeight" type="number" step="100"></label>
+<label>Heading (degrees) <input id="launchHeading" type="number" step="5"></label>
+</div></details>
+<div class="stage"><canvas id="canvas" tabindex="0" aria-label="Interactive course plan and preview"></canvas>
+<div class="legend"><i></i> Route <b></b> Gap <em></em> Selected</div>
+<div class="hint" id="hint">Drag a point to reshape the course. Select a section to edit it.</div></div>
+<div class="elevhead"><div><strong>Height profile</strong><span>Drag a point up or down to change its height.</span></div></div>
+<canvas id="elevation" tabindex="0" aria-label="Editable elevation profile"></canvas>
+<div class="status"><span id="stats"></span><span id="checks" role="status"></span><button id="review" hidden>View notes</button></div>
+<details id="reviewNotes" hidden><summary>Layout review notes</summary><ul id="warningList"></ul></details>
+</section>
+<aside>
+<div class="sideheading"><div><small>COURSE OUTLINE</small><h2>Sections</h2></div><button class="primary" id="add" aria-expanded="false" aria-controls="addMenu">＋ Add</button></div>
+<div id="addMenu" class="add-menu" hidden><strong>Add a section</strong><p>Choose a shape to append to the route.</p><div id="shapeChoices"></div></div>
+<div id="list" aria-label="Route sections"></div>
+<div class="sideheading editheading"><div><small>SECTION SETTINGS</small><h2 id="selection">Section 01</h2></div></div>
+<div id="inspector"></div>
+<div class="section-actions"><button id="split">Split section</button><button id="remove" class="danger">Delete</button></div>
+<div class="extra-actions"><button id="airJump">Build air jump</button><button id="alignSpines">Align centers</button></div>
+<details class="course-details"><summary>Course notes</summary><textarea id="courseNotes" placeholder="Overall flow, theme, timing goals…" rows="4"></textarea></details>
+<p class="note">Changes save in this browser when local storage is available. Save a file to keep a portable copy.</p>
+</aside></main>
+<dialog id="exportDialog"><h2>Export course brief</h2><p>Share the JSON and brief when requesting implementation. The design needs in-game movement testing.</p>
+<div class="dialogactions"><button id="jsonExport">Design JSON</button><button id="mdExport" class="primary">Markdown brief</button><button id="close">Close</button></div></dialog>
+<dialog id="jumpDialog"><h2>Build a large air jump</h2><p id="jumpTitle"></p>
+<div class="pair"><div class="field"><label for="jumpRun">Downhill runway</label><input id="jumpRun" type="number" min="3000" max="30000" step="500" value="10000"></div>
+<div class="field"><label for="jumpGap">Open gap</label><input id="jumpGap" type="number" min="1500" max="20000" step="500" value="9000"></div></div>
+<div class="pair"><div class="field"><label for="jumpSpeed">Departure speed</label><input id="jumpSpeed" type="number" min="1500" max="6000" step="100" value="4200"></div>
+<div class="field"><label for="jumpGrade">Runway descent (%)</label><input id="jumpGrade" type="number" min="5" max="45" value="18"></div></div>
+<label><input type="checkbox" id="jumpDive" checked> Add a steep speed-building approach before the jump</label>
+<p id="jumpEstimate"></p><div class="dialogactions"><button id="jumpCancel">Cancel</button><button class="primary" id="jumpApply">Build jump</button></div></dialog>
+<script src="../official-courses.js"></script><script src="../course-link.js"></script><script src="studio.js"></script></body></html>

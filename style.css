@@ -117,3 +117,13 @@ button:hover{background:#efbd85}
 }
 #hud{z-index:2}
 #overlay,#finishOverlay{z-index:3}
+
+#studioControls { margin: 8px 0 14px; color: #b9c6c2; font-size: 13px; }
+#studioControls label { display: block; margin: 8px 0 4px; }
+#studioControls input { max-width: 100%; }
+#studioStatus { margin: 6px 0; overflow-wrap: anywhere; }
+#studioControls a { color: #e5ad70; }
+
+#raceGuideButton{position:absolute;right:28px;bottom:88px;pointer-events:auto;background:#20282bcb;border:1px solid #7955a3;color:#db9dff;padding:7px 12px;font:11px ui-monospace,monospace;letter-spacing:.1em}
+#raceGuideButton[aria-pressed="false"]{color:#a9b4b2;border-color:#626d6b}
+#raceGuideButton:hover{background:#374448}

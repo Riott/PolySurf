@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="polysurf-build" content="7e4d4fbb3f4f8e78">
+  <meta name="polysurf-build" content="04fb86f8d516f25f">
   <title>Polysurf / Flood District</title>
-  <link rel="stylesheet" href="style.css?v=7e4d4fbb3f4f8e78">
+  <link rel="stylesheet" href="style.css?v=04fb86f8d516f25f">
 </head>
 <body>
   <canvas id="view"></canvas>
   <div id="hud">
-    <div class="brand">POLYSURF <span>/ ENDLESS</span> <small id="buildHash">BUILD / 7e4d4fbb3f4f8e78</small></div>
+    <div class="brand">POLYSURF <span>/ ENDLESS</span> <small id="buildHash">BUILD / 04fb86f8d516f25f</small></div>
     <div class="hudTelemetry">
       <div class="worldReadout"><div id="worldCoords">XYZ / 0 0 0</div><div id="status"></div></div>
       <div id="runClock"><div id="clockDelta">Δ —</div><div id="clockBest">PB —</div></div>
@@ -27,8 +27,9 @@
     </div>
     <div id="splitNotice" role="status" aria-live="polite" hidden></div>
     <button id="filterButton" type="button"><span id="filter">PSX / OFF</span></button>
+    <button id="raceGuideButton" type="button" aria-pressed="true" title="Toggle racing guide (G)">GUIDE / ON</button>
     <button id="bhopButton" type="button" aria-pressed="true">BHOP / ON</button>
-    <div id="hint">W A S D move · Mouse look · Space / Wheel jump · B auto bhop · V noclip · P filter · M music · R restart · Esc release</div>
+    <div id="hint">W A S D move · Mouse look · Space / Wheel jump · B auto bhop · G guide · V noclip · P filter · M music · R restart · Esc release</div>
   </div>
   <div id="overlay">
     <div class="panel">
@@ -44,7 +45,9 @@
         <option value="slalom">Slalom</option>
         <option value="neonair">Neon Air</option>
         <option value="test2">Test 2</option>
+        <option value="custom">Studio course</option>
       </select>
+      <div id="studioControls" hidden><label for="studioLibrary">Studio library</label><select id="studioLibrary"></select><label for="studioImport">Import Studio JSON</label><input type="file" id="studioImport" accept=".json,application/json"><div id="studioStatus" role="status"></div><a href="course-designer/" target="_blank" rel="noopener">Open Course Studio ↗</a></div>
       <div id="courseBest" class="settingNote" aria-live="polite">Personal best / —</div>
       <div class="sensitivityControl">
         <label for="sensitivitySlider">Mouse sensitivity</label>
@@ -136,6 +139,6 @@
       <span id="loadingPercent">0%</span>
     </div>
   </div>
-  <script src="loader.js?v=7e4d4fbb3f4f8e78"></script>
+  <script src="loader.js?v=04fb86f8d516f25f"></script>
 </body>
 </html>
