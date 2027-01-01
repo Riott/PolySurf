@@ -6,19 +6,26 @@ canvas{display:block;width:100vw;height:100vh;background:linear-gradient(#141d29
 .brand{position:absolute;top:24px;left:28px;font-weight:800;letter-spacing:.16em;font-size:18px}
 .brand span,.eyebrow{color:#d6a36c;font-size:11px;letter-spacing:.16em;text-transform:uppercase}
 .brand #buildHash{position:static;color:#a9b9b8;font:11px ui-monospace,monospace;letter-spacing:.08em;margin-left:8px;white-space:nowrap}
-#stats{position:absolute;left:28px;bottom:46px;font-size:32px;font-weight:750;font-variant-numeric:tabular-nums}
+#stats{font-size:28px;font-weight:750;font-variant-numeric:tabular-nums;line-height:1.25;color:#e2e8df}
 #stats small{font-size:12px;font-weight:500;color:#adbab9}
 .hudTelemetry{position:absolute;right:28px;top:24px;display:flex;flex-direction:column;align-items:flex-end;gap:14px;max-width:min(420px,55vw);text-align:right}
 .worldReadout{font-variant-numeric:tabular-nums;color:#b8c3bf;font:12px ui-monospace,monospace;letter-spacing:.06em;max-width:100%}
 #worldCoords{color:#d9dfd6;font-size:13px;margin-bottom:5px;white-space:nowrap}
 #status{font-size:11px;letter-spacing:.08em;overflow-wrap:anywhere;line-height:1.4}
-#runClock{text-align:right;font:14px ui-monospace,monospace;font-variant-numeric:tabular-nums;color:#b8c3bf;line-height:1.25}
-#runClock .clockLabel{font-size:10px;letter-spacing:.16em;color:#d6a36c}
+
+.runReadout{position:absolute;top:84.3%;left:50%;transform:translate(-50%,-50%);text-align:center;font:14px ui-monospace,monospace;font-variant-numeric:tabular-nums;color:#b8c3bf;line-height:1.25;white-space:nowrap}
+.runPrimary{display:grid;grid-template-columns:1fr 1fr;align-items:baseline;width:max-content}
+.timeReadout{text-align:right;padding-right:20px}
+.speedReadout{border-left:1px solid #adbab955;padding-left:20px;text-align:left}
+.runReadout .clockLabel{font-size:10px;letter-spacing:.16em;color:#d6a36c}
+.timeReadout{line-height:1.25}
+#runClock{text-align:right;font:14px ui-monospace,monospace;color:#b8c3bf;line-height:1.25}
 #clockTime{font-size:28px;font-weight:700;color:#e2e8df}
 #clockDelta[data-pace="ahead"]{color:#80d9b6}
 #clockDelta[data-pace="behind"]{color:#ef987d}
 #clockBest{font-size:11px;opacity:.85}
 @media(max-width:600px){.hudTelemetry{top:60px;right:12px;max-width:90vw}.brand{left:12px;top:16px}#worldCoords{white-space:normal}}
+@media(max-aspect-ratio:1/1),(max-height:500px){.timeReadout{padding-right:8px}.speedReadout{padding-left:8px}.runReadout #stats,.runReadout #clockTime{font-size:18px}}
 #filterButton,#bhopButton{position:absolute;right:28px;bottom:20px;pointer-events:auto;background:#20282bcb;border:1px solid #7b7768;color:#d5a16c;padding:7px 12px;font:11px ui-monospace,monospace;letter-spacing:.1em}
 #bhopButton{bottom:54px}
 #bhopButton[aria-pressed="true"]{color:#8ad5cb;border-color:#68a9a0}
